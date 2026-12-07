@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Kestrel Reach — Survey of the Ilyra System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- HUD: resources, speed, target, mission clock -->
+<div id="hud" style="display:none">
+  <div class="hud-row">
+    <div class="hud-chip"><span class="hud-label">FUEL</span><span id="stat-fuel" class="hud-value">100</span>
+      <div class="bar"><div id="bar-fuel" class="bar-fill" style="width:100%"></div></div></div>
+    <div class="hud-chip"><span class="hud-label">HULL</span><span id="stat-hull" class="hud-value">100</span>
+      <div class="bar"><div id="bar-hull" class="bar-fill" style="width:100%"></div></div></div>
+    <div class="hud-chip"><span class="hud-label">CREDITS</span><span id="stat-credits" class="hud-value">50</span></div>
+    <div class="hud-chip"><span class="hud-label">SAMPLES</span><span id="stat-samples" class="hud-value">0 / 12</span></div>
+    <div class="hud-chip"><span class="hud-label">SURVEY</span><span id="stat-survey" class="hud-value">0 / 6</span></div>
+    <div class="hud-chip"><span class="hud-label">SPEED</span><span id="stat-speed" class="hud-value">0 u/s</span></div>
+    <div class="hud-chip"><span class="hud-label">TARGET</span><span id="stat-target" class="hud-value">—</span></div>
+    <div class="hud-chip"><span class="hud-label">TIME</span><span id="stat-time" class="hud-value">00:00</span></div>
+  </div>
+  <div id="stat-cargo" class="cargo-line">Cargo empty</div>
+</div>
+
+<!-- Discovery log -->
+<div id="log-panel" style="display:none">
+  <div class="log-title">DISCOVERY LOG</div>
+  <ul id="log-list"></ul>
+</div>
+
+<div id="message" style="display:none"></div>
+<div id="prompt" style="display:none"></div>
+<div id="controls-hint" style="display:none">
+  W/S thrust &amp; brake · A/D steer · Click: autopilot · E scan · L land · F dock · X lift off · P pause · M sound · wheel zoom
+</div>
+
+<!-- Title screen -->
+<div id="title-screen">
+  <div class="panel">
+    <div class="kicker">A SPACE EXPLORATION GAME</div>
+    <h1>KESTREL<br>REACH</h1>
+    <div class="subtitle">Survey of the Ilyra System</div>
+    <p class="brief">Pilot the survey ship <b>SV Kestrel</b> across the Ilyra system. Scan all six
+      targets — four worlds, a derelict ship and a signal nobody can explain — collect
+      twelve samples with your rover, and bring the survey home to Halcyon Gate.
+      Fuel is finite. The asteroids are not friendly. The Whisper is waiting.</p>
+    <div class="title-stats">
+      <span>4 PLANETS</span><span>6 TARGETS</span><span>12 SAMPLES</span><span>1 SHIP</span>
+    </div>
+    <button id="start-button">LAUNCH SURVEY</button>
+    <button id="how-button" class="ghost">HOW TO PLAY</button>
+    <div id="how-panel" style="display:none">
+      <b>Fly:</b> W thrust, S brake, A/D steer, or click anywhere to autopilot there.
+      Mouse wheel zooms. <b>Scan:</b> fly close to a world or site and press E.
+      <b>Land:</b> press L on a scanned planet, drive the rover with A/D, hop with W,
+      collect the glowing samples, lift off with X. <b>Dock:</b> press F at Halcyon Gate
+      to refuel, repair and sell samples. <b>Win:</b> survey 6/6, collect 12 samples,
+      return to Halcyon Gate. <b>Lose:</b> hull 0, or fuel 0 with no credits for rescue.
+    </div>
+  </div>
+</div>
+
+<!-- End screen -->
+<div id="end-screen" style="display:none">
+  <div class="panel">
+    <h1 id="end-title">SURVEY COMPLETE</h1>
+    <p id="end-text" class="brief"></p>
+    <p id="end-stats" class="end-stats"></p>
+    <button id="restart-button">FLY AGAIN [R]</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

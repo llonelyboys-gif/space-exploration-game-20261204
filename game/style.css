@@ -1,0 +1,99 @@
+/* Kestrel Reach — interface styles. The canvas paints the game; this file
+   paints the fiction around it: HUD chips, log panel, overlays. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #04060f; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #dfeaf6; }
+#game { position: fixed; inset: 0; display: block; }
+
+/* --- HUD --- */
+#hud {
+  position: fixed; top: 12px; left: 12px; right: 300px;
+  pointer-events: none; z-index: 5;
+}
+.hud-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.hud-chip {
+  background: rgba(6, 16, 32, 0.82); border: 1px solid rgba(140, 190, 235, 0.35);
+  border-radius: 8px; padding: 6px 10px; min-width: 86px;
+}
+.hud-label { display: block; font-size: 10px; letter-spacing: 0.14em; color: #9fc4d8; }
+.hud-value { font-size: 19px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.bar { height: 5px; background: rgba(255, 255, 255, 0.14); border-radius: 3px; margin-top: 4px; overflow: hidden; }
+.bar-fill { height: 100%; background: #57c8ff; border-radius: 3px; transition: width 0.2s; }
+.bar-fill.low { background: #ff5d5d; }
+.cargo-line {
+  margin-top: 8px; display: inline-block; font-size: 12px; color: #b8d4e8;
+  background: rgba(6, 16, 32, 0.7); border: 1px solid rgba(140, 190, 235, 0.25);
+  border-radius: 6px; padding: 4px 10px;
+}
+
+/* --- Discovery log --- */
+#log-panel {
+  position: fixed; top: 12px; right: 12px; width: 276px; max-height: 62vh;
+  background: rgba(6, 16, 32, 0.85); border: 1px solid rgba(140, 190, 235, 0.35);
+  border-radius: 10px; padding: 10px 12px; z-index: 5; overflow: hidden;
+}
+.log-title { font-size: 11px; letter-spacing: 0.18em; color: #9fc4d8; margin-bottom: 8px; }
+#log-list { list-style: none; margin: 0; padding: 0; font-size: 12.5px; line-height: 1.45; }
+#log-list li { margin-bottom: 7px; padding-left: 8px; border-left: 3px solid #57c8ff; color: #dfeaf6; }
+#log-list li.log-survey { border-color: #7dff9a; }
+#log-list li.log-credit { border-color: #ffd76a; }
+#log-list li.log-bad { border-color: #ff5d5d; color: #ffd2d2; }
+#log-list li.log-warn { border-color: #ff9d3c; }
+#log-list li.log-win { border-color: #7dff9a; color: #c9ffd6; font-weight: 600; }
+
+/* --- Message + prompt + hint --- */
+#message {
+  position: fixed; top: 84px; left: 50%; transform: translateX(-50%);
+  background: rgba(6, 16, 32, 0.9); border: 1px solid rgba(255, 215, 106, 0.6);
+  color: #ffe9a8; border-radius: 8px; padding: 8px 16px; font-size: 14px; z-index: 6;
+  max-width: 70vw; text-align: center;
+}
+#prompt {
+  position: fixed; bottom: 54px; left: 50%; transform: translateX(-50%);
+  background: rgba(6, 16, 32, 0.85); border: 1px solid rgba(140, 190, 235, 0.45);
+  color: #cfe6ff; border-radius: 8px; padding: 7px 14px; font-size: 13.5px; z-index: 5;
+}
+#controls-hint {
+  position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+  font-size: 11.5px; color: rgba(200, 220, 240, 0.6); z-index: 5; white-space: nowrap;
+}
+
+/* --- Overlays --- */
+#title-screen, #end-screen {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(4, 8, 18, 0.25) 0%, rgba(4, 6, 15, 0.88) 100%);
+  z-index: 10;
+}
+.panel {
+  max-width: 620px; margin: 0 20px; text-align: center;
+  background: rgba(6, 16, 32, 0.82); border: 1px solid rgba(140, 190, 235, 0.4);
+  border-radius: 16px; padding: 36px 44px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+.kicker { font-size: 12px; letter-spacing: 0.32em; color: #7fd4e8; margin-bottom: 10px; }
+.panel h1 {
+  margin: 0; font-size: 64px; line-height: 0.95; letter-spacing: 0.06em; color: #fff;
+  text-shadow: 0 0 30px rgba(87, 200, 255, 0.55);
+}
+.subtitle { margin-top: 10px; font-size: 17px; color: #ffd76a; letter-spacing: 0.08em; }
+.brief { font-size: 15px; line-height: 1.6; color: #c8dcee; margin: 18px 0; }
+.title-stats { display: flex; justify-content: center; gap: 18px; margin: 6px 0 22px; }
+.title-stats span {
+  font-size: 12px; letter-spacing: 0.12em; color: #9fd8ff;
+  border: 1px solid rgba(140, 190, 235, 0.35); border-radius: 6px; padding: 5px 10px;
+}
+button {
+  font: inherit; font-size: 16px; font-weight: 700; letter-spacing: 0.08em;
+  color: #04101f; background: #ffd76a; border: none; border-radius: 10px;
+  padding: 13px 30px; cursor: pointer; margin: 4px;
+}
+button:hover { background: #ffe08a; }
+button.ghost { background: transparent; color: #9fd8ff; border: 1px solid rgba(140, 190, 235, 0.5); }
+button.ghost:hover { background: rgba(140, 190, 235, 0.12); }
+#how-panel {
+  text-align: left; font-size: 13.5px; line-height: 1.6; color: #c8dcee;
+  margin-top: 16px; border-top: 1px solid rgba(140, 190, 235, 0.3); padding-top: 14px;
+}
+#end-title.win { color: #7dff9a; text-shadow: 0 0 30px rgba(125, 255, 154, 0.5); font-size: 52px; }
+#end-title.lose { color: #ff5d5d; text-shadow: 0 0 30px rgba(255, 93, 93, 0.5); font-size: 52px; }
+.end-stats { font-size: 14.5px; line-height: 1.8; color: #c8dcee; }
+.end-stats b { color: #fff; }
